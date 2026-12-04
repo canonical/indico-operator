@@ -29,7 +29,7 @@ If Indico is served over HTTP, the traffic between Indico and its users is unenc
 
 ### Best practices
 
-- Integrate the Indico charm with an ingress that provides TLS, such as [NGINX Ingress Integrator](https://charmhub.io/nginx-ingress-integrator).
+- Integrate the Indico charm with an ingress that provides TLS, such as [Gateway API Integrator](https://charmhub.io/gateway-api-integrator) and [Ingress Configurator](https://charmhub.io/ingress-configurator).
 - If you set the [`site_url`](https://charmhub.io/indico/configurations#site_url) configuration option, use an `https://` URL. See [How to configure the external hostname](../how-to/configure-the-external-hostname.md).
 - Encrypt the SMTP connection by setting the [`transport_security`](https://charmhub.io/smtp-integrator/configurations#transport_security) configuration option of the SMTP Integrator charm to `starttls` or `tls`. See [How to configure SMTP](../how-to/configure-smtp.md).
 
@@ -58,10 +58,11 @@ Plugins installed through the [`external_plugins`](https://charmhub.io/indico/co
 
 Indico uses the Flask secret key to sign session cookies and other security-sensitive tokens. If the key leaks, an attacker can forge sessions and impersonate users.
 
+The charm expects the secret key to be hex-encoded. Otherwise, the key is treated as a plain UTF-8 string, which is only as strong as the string you choose.
 ### Best practices
 
 - Store the secret key in a [Juju user secret](https://canonical.com/juju/docs/juju-cli/3.6/reference/secret/) and pass it to the charm through the [`secret-key`](https://charmhub.io/indico/configurations#secret-key) configuration option. Grant the secret only to the Indico application.
-- Rotate the secret key if you suspect it has been exposed. Rotating the key invalidates existing user sessions.
+- Rotate the secret key if you suspect it has been exposed. Rotating the key invalidates existing user sessions. For more information, see [How to manage secrets](https://canonical.com/juju/docs/juju-cli/3.6/howto/manage-secrets) in the Juju documentation.
 - Refer to the [secrets section of the Flask framework extension](https://canonical.com/juju/docs/charmcraft/4/reference/extensions/flask-framework-extension/#flask-framework-extension-secrets) for details on how the 12-factor framework passes Juju secrets to the workload.
 
 ## Personal data

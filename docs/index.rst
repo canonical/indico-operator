@@ -48,7 +48,7 @@ In this documentation
     * - Design
       - `Reference <reference/index.md>`_ | `Charm architecture <reference/charm-architecture.md>`_
     * - Security
-      - `Security <explanation/security.md>`_
+      - `Overview <explanation/security.md>`_
     * - Integrations and external access
       - `Integrations <reference/integrations.md>`_ | `External access <reference/external-access.md>`_
     * - Development and releases
