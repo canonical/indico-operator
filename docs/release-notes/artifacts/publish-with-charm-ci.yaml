@@ -1,0 +1,15 @@
+# --- Release notes artifact ----
+
+schema_version: 1
+changes:
+  - title: Publish the charm to edge with charm-ci
+    author: DeeKay3
+    type: chore
+    description: |
+      The "Publish to edge" workflow now uses `canonical/charm-ci` `publish-artifacts.yml`, matching the charm-ci integration tests introduced earlier. Publishing had failed since the integration tests stopped producing the plan artifact the old operator-workflows publish job required. Git tags created on publish now follow the `indico-rev<N>` format.
+    urls:
+      pr:
+      related_doc:
+      related_issue:
+    visibility: internal
+    highlight: false

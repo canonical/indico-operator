@@ -1,18 +1,36 @@
 name: Publish to edge
 
 on:
+  workflow_dispatch:
   push:
     branches:
     - main
     - track/*
 
 jobs:
-  publish-to-edge:
-    uses: canonical/operator-workflows/.github/workflows/publish_charm.yaml@main
+  select-channel:
+    runs-on: ubuntu-latest
+    outputs:
+      channel: ${{ steps.channel.outputs.channel }}
+    steps:
+    - id: channel
+      env:
+        REF_NAME: ${{ github.ref_name }}
+      run: |
+        if [[ "${REF_NAME}" == track/* ]]; then
+          echo "channel=${REF_NAME#track/}/edge" >> "${GITHUB_OUTPUT}"
+        else
+          echo "channel=latest/edge" >> "${GITHUB_OUTPUT}"
+        fi
+  publish:
+    needs: select-channel
+    uses: canonical/charm-ci/.github/workflows/publish-artifacts.yml@14b1cf49d48b9d5b96192d9bca2890c98b7295cf # v1.0.2
     permissions:
       actions: read
       contents: write
       packages: write
-    secrets: inherit
     with:
-      resource-mapping: '{"indico": "flask-app-image"}'
+      channel: ${{ needs.select-channel.outputs.channel }}
+      integration-workflow-name: integration_test.yaml
+    secrets:
+      CHARMHUB_TOKEN: ${{ secrets.CHARMHUB_TOKEN }}
