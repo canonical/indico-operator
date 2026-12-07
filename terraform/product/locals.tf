@@ -132,6 +132,13 @@ locals {
 
   units = merge(local.units_defaults, var.units)
 
+  constraints_defaults = {
+    indico = "arch=amd64"
+    valkey = "arch=amd64"
+  }
+
+  constraints = merge(local.constraints_defaults, var.constraints)
+
   lego_secret = {
     name = var.lego_secret.name
     value = merge(

@@ -110,12 +110,9 @@ variable "config_indico" {
 }
 
 variable "constraints" {
-  description = "Constraints for each application."
+  description = "Constraints for each application, merged over the defaults (`arch=amd64` for indico and valkey)."
   type        = map(string)
-  default = {
-    indico = "arch=amd64"
-    valkey = "arch=amd64"
-  }
+  default     = {}
 }
 
 variable "credentials" {

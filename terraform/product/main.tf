@@ -33,7 +33,7 @@ module "indico" {
   app_name    = local.app_names.indico
   channel     = local.channels.indico
   config      = local.config_indico
-  constraints = var.constraints.indico
+  constraints = local.constraints.indico
   model_uuid  = local.model_uuid
   revision    = local.revisions.indico
   units       = local.units.indico
@@ -82,7 +82,7 @@ module "valkey" {
   base        = "ubuntu@26.04"
   channel     = local.channels.valkey
   revision    = local.revisions.valkey
-  constraints = lookup(var.constraints, "valkey", null)
+  constraints = local.constraints.valkey
   units       = local.units.valkey
   trust       = true
 }
