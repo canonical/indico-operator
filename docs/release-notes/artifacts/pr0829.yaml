@@ -8,7 +8,7 @@ changes:
     description: |
       The "Publish to edge" workflow now uses `canonical/charm-ci` `publish-artifacts.yml`, matching the charm-ci integration tests introduced earlier. Publishing had failed since the integration tests stopped producing the plan artifact the old operator-workflows publish job required. Git tags created on publish now follow the `indico-rev<N>` format.
     urls:
-      pr:
+      pr: https://github.com/canonical/indico-operator/pull/829
       related_doc:
       related_issue:
     visibility: internal
