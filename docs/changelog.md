@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 Each revision is versioned by the date of the revision.
 
+## 2026-12-07
+
+- The Terraform product module now deploys Charmed Valkey (`9/stable`) instead of redis-k8s and integrates it through the `valkey` endpoint. The `redis` keys in `app_names`, `channels`, `revisions` and `enable` are replaced by `valkey`, and the module requires Terraform `>= 1.11` and the Juju Terraform provider `>= 2.2.1, < 3.0`.
+
 ## 2026-11-27
 
 - Added the Security explanation page outlining security risks and best practices for the Indico charm.
