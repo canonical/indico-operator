@@ -20,6 +20,9 @@ juju deploy ingress-configurator
 juju deploy self-signed-certificates
 ```
 
+The `--trust` flag is required to let the Gateway API integrator create
+Kubernetes Gateway resources.
+
 Configure the Gateway API integrator to use the GatewayClass installed in your
 cluster. Replace the placeholder with your GatewayClass name:
 
@@ -28,7 +31,9 @@ juju config gateway-api-integrator gateway-class=<your-gateway-class>
 ```
 
 Connect the charms so that the Gateway API integrator provides HTTPS and the
-ingress configurator routes requests from Indico:
+ingress configurator routes requests from Indico. HTTPS is enabled by default
+(`enforce-https=true`); the certificate integration provides the TLS
+certificate.
 
 ```
 juju integrate gateway-api-integrator self-signed-certificates
@@ -36,13 +41,18 @@ juju integrate gateway-api-integrator ingress-configurator
 juju integrate indico ingress-configurator
 ```
 
-Set the hostname on the ingress configurator and the corresponding HTTPS URL
-on Indico:
+Set the same hostname on the ingress configurator and in Indico's `site_url`.
+The ingress configurator takes a bare hostname, while `site_url` must include
+the URL scheme. Use `https://` for this HTTPS endpoint:
 
 ```
 juju config ingress-configurator hostname=indico.local
 juju config indico site_url=https://indico.local
 ```
+
+The hostnames must match. If they differ, the Gateway still forwards the
+request to Indico, but Indico responds with a 404 "Invalid URL" page stating
+that the instance can only be accessed via the URL configured in `site_url`.
 
 Check that the applications are active and the ingress configurator is ready:
 
