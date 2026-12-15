@@ -31,9 +31,7 @@ juju config gateway-api-integrator gateway-class=<your-gateway-class>
 ```
 
 Connect the charms so that the Gateway API integrator provides HTTPS and the
-ingress configurator routes requests from Indico. HTTPS is enabled by default
-(`enforce-https=true`); the certificate integration provides the TLS
-certificate.
+ingress configurator routes requests from Indico:
 
 ```
 juju integrate gateway-api-integrator self-signed-certificates
@@ -41,14 +39,20 @@ juju integrate gateway-api-integrator ingress-configurator
 juju integrate indico ingress-configurator
 ```
 
-Set the same hostname on the ingress configurator and in Indico's `site_url`.
-The ingress configurator takes a bare hostname, while `site_url` must include
-the URL scheme. Use `https://` for this HTTPS endpoint:
+HTTPS is enabled by default
+(`enforce-https=true`); the certificate relation provides the TLS
+certificate.
+
+Set the same hostname on the ingress configurator and in Indico's `site_url`:
 
 ```
 juju config ingress-configurator hostname=indico.local
 juju config indico site_url=https://indico.local
 ```
+
+
+The ingress configurator takes a bare hostname, while `site_url` must include
+the URL scheme. Use `https://` for this HTTPS endpoint.
 
 The hostnames must match. If they differ, the Gateway still forwards the
 request to Indico, but Indico responds with a 404 "Invalid URL" page stating
